@@ -11,7 +11,9 @@ describe('LayoutAlert', () => {
       name: /New Online Course: Reproducible ML with DVC/i
     })
 
-    expect(link.getAttribute('href')).toBe('https://learn.dvc.org')
+    expect(link.getAttribute('href')).toBe(
+      'https://learn.dvc.org/?utm_source=docs.dvc.org&utm_medium=banner&utm_campaign=dvc-course'
+    )
     expect(link.textContent).toContain('Start now')
   })
 
