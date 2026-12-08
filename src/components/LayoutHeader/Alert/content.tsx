@@ -2,16 +2,13 @@ import Link from '../../Link'
 
 import * as styles from './styles.module.css'
 
-const WEBINAR_URL =
-  'https://dvc.org/webinars/end-to-end-lineage-aws-dvc-mlflow/'
+const COURSE_URL = 'https://learn.dvc.org'
 
 export const AlertContent = () => (
-  <Link className={styles.alertLink} href={WEBINAR_URL}>
+  <Link className={styles.alertLink} href={COURSE_URL}>
     <span className={styles.message}>
-      See how AWS built end-to-end ML lineage with DVC, SageMaker &amp; MLflow
+      New Online Course: Reproducible ML with DVC
     </span>
-    <span className={styles.cta}>
-      Join us <time dateTime="2026-09-22">Sept. 22</time>
-    </span>
+    <span className={styles.cta}>Start now</span>
   </Link>
 )

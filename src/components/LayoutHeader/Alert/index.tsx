@@ -2,14 +2,14 @@ import { AlertContent } from './content'
 import * as styles from './styles.module.css'
 
 const LayoutAlert: React.FC<{ onDismiss: () => void }> = ({ onDismiss }) => (
-  <aside aria-label="Upcoming event" className={styles.alert}>
+  <aside aria-label="Announcement" className={styles.alert}>
     <div className={styles.inner}>
       <AlertContent />
       <button
         type="button"
         className={styles.dismissButton}
         onClick={onDismiss}
-        aria-label="Dismiss webinar announcement"
+        aria-label="Dismiss course announcement"
       >
         <svg
           aria-hidden="true"
