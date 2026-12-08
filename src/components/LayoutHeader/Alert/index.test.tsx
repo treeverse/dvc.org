@@ -12,7 +12,7 @@ describe('LayoutAlert', () => {
     })
 
     expect(link.getAttribute('href')).toBe(
-      'https://learn.dvc.org/?utm_source=docs.dvc.org&utm_medium=banner&utm_campaign=dvc-course'
+      'https://learn.dvc.org'
     )
     expect(link.textContent).toContain('Start now')
   })
