@@ -1,14 +1,14 @@
 import Link from '../../Link'
-import { ReactComponent as GithubSVG } from '../../SocialIcon/github.svg'
+
+import * as styles from './styles.module.css'
+
+const COURSE_URL = 'https://learn.dvc.org'
 
 export const AlertContent = () => (
-  <>
-    <span role="img" aria-label="rocket">
-      🚀
-    </span>{' '}
-    <Link href="https://github.com/treeverse/dvc">
-      Star us on <GithubSVG className="h-5 w-5 inline-block align-middle" />
-    </Link>
-    !
-  </>
+  <Link className={styles.alertLink} href={COURSE_URL}>
+    <span className={styles.message}>
+      New Online Course: Reproducible ML with DVC
+    </span>
+    <span className={styles.cta}>Start now</span>
+  </Link>
 )
