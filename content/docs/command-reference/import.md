@@ -209,7 +209,7 @@ $ dvc update --rev cats-dogs-v2 cats-dogs.dvc
 ```
 
 > In the above example, the value for `rev` in the new `.dvc` file will be
-> `master` (a branch) so it will be able update normally going forward.
+> `main` (a branch) so it will be able update normally going forward.
 
 ## Example: Data registry
 
