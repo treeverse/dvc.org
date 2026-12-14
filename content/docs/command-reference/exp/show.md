@@ -61,9 +61,9 @@ https://youtu.be/Flpu_-D_zDI?si=8G1NgC4n1RqfrIXg
 ### Paginating the output
 
 This command's output is automatically piped to
-[less](<https://en.wikipedia.org/wiki/Less_(Unix)>) if available in the terminal
-(the exact command used is `less --chop-long-lines --clear-screen`). If `less`
-is not available (e.g. on Windows), the output is simply printed out.
+[less](https://en.wikipedia.org/wiki/Less_(Unix)) if available in the terminal.
+By default, DVC uses `less --quit-if-one-screen --RAW-CONTROL-CHARS --chop-long-lines --no-init`.
+If the `LESS` environment variable is set, DVC uses `less --RAW-CONTROL-CHARS --chop-long-lines` instead. If `less` is not available (e.g. on Windows), the output is simply printed out.
 
 > It's also possible to
 > [enable `less` on Windows](/user-guide/how-to/run-dvc-on-windows#enabling-paging-with-less).
