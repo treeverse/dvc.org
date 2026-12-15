@@ -219,6 +219,10 @@
           {
             "label": "Hugging Face",
             "slug": "huggingface"
+          },
+          {
+            "label": "Nodecode",
+            "slug": "nodecode"
           }
         ]
       },
