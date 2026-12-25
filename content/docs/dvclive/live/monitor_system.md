@@ -31,7 +31,7 @@ from dvclive import Live
 
 live = Live()
 live.monitor_system(
-    interval = 0.01
+    interval = 0.01,
     num_samples = 20,
     directories_to_monitor = {"data": "/data", "users": "/home"},
 )
