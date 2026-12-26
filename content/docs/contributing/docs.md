@@ -59,25 +59,23 @@ version pinned in that file instead of installing Yarn globally. If your Node.js
 installation doesn't include Corepack, follow the
 [Corepack installation instructions](https://github.com/nodejs/corepack#manual-installs).
 
-> On Windows, you may need to install the [Visual Studio Build Tools] and the
-> [Windows SDK] first.
+> On Windows, you may need the [Visual Studio Build Tools for C++] and the
+> [Windows SDK] to build native dependencies.
 
-[windows sdk]:
-  https://developer.microsoft.com/en-us/windows/downloads/windows-10-sdk/
-[visual studio build tools]:
-  https://visualstudio.microsoft.com/downloads/#build-tools-for-visual-studio-2019
+[windows sdk]: https://learn.microsoft.com/en-us/windows/apps/windows-sdk/
+[visual studio build tools for c++]:
+  https://visualstudio.microsoft.com/visual-cpp-build-tools/
 
 After cloning the repository, run these commands from its root directory:
 
 ```cli
-$ corepack enable
+$ corepack enable yarn
 $ yarn --version
 $ yarn install --immutable
 ```
 
-The version printed by `yarn --version` should match the version listed in
-`packageManager` in `package.json`. Installing the dependencies also sets up the
-pre-commit Git hook for formatting and linting.
+Check that `yarn --version` matches the version in the `packageManager` field of
+`package.json`. A local install also sets up the pre-commit hook.
 
 Launch the server locally with:
 
@@ -98,11 +96,11 @@ To build the project and run it:
 - `yarn build` - build assets in the `public` directory.
 - `yarn start` - run production static server over the `public` directory.
 
-> All the tests, formatting, and linters below will be automatically enforced
-> before every commit with [Husky](https://typicode.github.io/husky/) and
-> [lint-staged](https://github.com/lint-staged/lint-staged) before each commit,
-> as well as with [GitHub Actions](https://github.com/features/actions) upon
-> [submitting PRs](#submitting-changes).
+> The [Husky](https://typicode.github.io/husky/) pre-commit hook runs
+> [lint-staged](https://github.com/lint-staged/lint-staged) on staged files. For
+> Markdown, it runs Prettier. When you [submit a PR](#submitting-changes),
+> [GitHub Actions](https://github.com/features/actions) checks formatting, runs
+> the linters and tests, and builds the site.
 
 If you change source code files, run tests:
 
