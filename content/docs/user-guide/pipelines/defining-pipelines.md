@@ -40,6 +40,26 @@ Note that while each pipeline is a graph, this doesn't mean a single `dvc.yaml`
 file. DVC checks the entire <abbr>project</abbr> tree and validates all such
 files to find stages, rebuilding all the pipelines that these may define.
 
+### Multiple `dvc.yaml` files
+
+Splitting stages across several `dvc.yaml` files — for example one per
+subdirectory, grouping related stages — is supported and can keep each file
+short and its commands free of long paths:
+
+- `dvc.yaml` files can live in any subdirectory of the project; DVC finds
+  them by scanning the project tree.
+- Stages in different files can depend on each other, and are treated as one
+  dependency graph.
+- Each `dvc.yaml` has its own `dvc.lock` file in the same directory, and a
+  subdirectory can have its own `params.yaml`, which is used as the default
+  parameters file for stages defined there.
+- To reproduce pipelines defined in subdirectories, pass those directories
+  as targets together with `--recursive` (`-R`), e.g. `dvc repro -R .`, or
+  use `--all-pipelines` (`-P`) to reproduce every pipeline in the project.
+  A single pipeline can also be addressed directly, e.g.
+  `dvc repro path/to/dvc.yaml`, or by running the command from its
+  directory.
+
 [data versioning]: /start
 [metrics]: /command-reference/metrics
 [plots]: /user-guide/experiment-management/visualizing-plots
